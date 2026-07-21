@@ -1,0 +1,12 @@
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+article {
+  border: 1px solid;
+}
+article.active {
+  background-color: #3498db;
+  background: #ebebeb;
+}
