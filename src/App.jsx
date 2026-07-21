@@ -7,15 +7,18 @@ import { useState } from "react";
 function App() {
   const [selectedId, setSelectedId] = useState(null);
   const [category, setCategory] = useState("all");
+  const [keyword, setKeyword] = useState("");
   console.log(reactData);
   const m2Content = reactData[0];
-
   const handleSelect = _id => {
     setSelectedId(_id);
   };
   const filteredData = reactData.filter(item => {
-    return category === "all" || category === item.category;
+    const categoryMatch = category === "all" || category === item.category;
+    const keyWordMatch = item.title.toLowerCase().includes(keyword.toLowerCase());
+    return categoryMatch && keyWordMatch;
   });
+  console.log(filteredData);
   return (
     <>
       <h1>React Review Mission 7</h1>
@@ -54,6 +57,8 @@ function App() {
         </button>
       </div>
       <hr />
+      <h2>검색</h2>
+      <input type="text" value={keyword} onChange={e => setKeyword(e.target.value)} />
       <StudyList items={filteredData} handleSelect={handleSelect} selectedId={selectedId} />
     </>
   );
